@@ -43,33 +43,35 @@ export default function App() {
     <div className="app-root">
       {screen === 'menu' && (
         <div className="menu-screen">
-          {/* தலைப்பு */}
+          {/* Compact horizontal header */}
           <div className="logo-area">
-            <div className="logo-icon"><SolvettaiLogo size={72} /></div>
-            <h1 className="app-title">சொல் வேட்டை</h1>
-            <p className="app-subtitle">தமிழ் சொற்களை கண்டுபிடி!</p>
+            <div className="logo-icon"><SolvettaiLogo size={52} /></div>
+            <div className="logo-text">
+              <h1 className="app-title">சொல் வேட்டை</h1>
+              <p className="app-subtitle">தமிழ் சொற்களை கண்டுபிடி!</p>
+            </div>
           </div>
 
-          {/* Demo Animation */}
-          <DemoAnimation />
-
-          {/* விளையாடும் முறை */}
-          <div className="how-to-play">
-            <h3>எப்படி விளையாடுவது?</h3>
-            <ul>
-              <li>👆 அடுத்தடுத்த எழுத்து கட்டங்களை தொட்டு தேர்வு செய்யவும்</li>
-              <li>✅ கடைசி எழுத்தை மீண்டும் தொட்டால் அல்லது "சரி ✓" அழுத்தினால் சொல் சமர்ப்பிக்கப்படும்</li>
-              <li>✕ தவறானால் "✕" அழுத்தி மீண்டும் தொடங்கவும்</li>
-              <li>🔊 தொட்ட எழுத்தும் கண்டுபிடித்த சொல்லும் தானாக ஒலிக்கும்</li>
-              <li>⭐ ஒவ்வொரு சொல்லுக்கும் புள்ளிகள் பெறுவீர்கள்</li>
-            </ul>
-          </div>
-
-          {/* நிலை அட்டைகள் */}
+          {/* Level cards – 3-column grid, always visible */}
           <div className="levels-grid">
             {Object.values(LEVELS).map(level => (
               <LevelCard key={level.id} level={level} onSelect={handleLevelSelect} />
             ))}
+          </div>
+
+          {/* Demo + How-to-play side by side */}
+          <div className="info-row">
+            <DemoAnimation />
+            <div className="how-to-play">
+              <h3>எப்படி விளையாடுவது?</h3>
+              <ul>
+                <li>👆 அடுத்தடுத்த எழுத்து கட்டங்களை தொட்டு தேர்வு செய்யவும்</li>
+                <li>✅ கடைசி எழுத்தை மீண்டும் தொட்டால் அல்லது "சரி ✓" அழுத்தினால் சொல் சமர்ப்பிக்கப்படும்</li>
+                <li>✕ தவறானால் "✕" அழுத்தி மீண்டும் தொடங்கவும்</li>
+                <li>🔊 தொட்ட எழுத்தும் கண்டுபிடித்த சொல்லும் தானாக ஒலிக்கும்</li>
+                <li>⭐ ஒவ்வொரு சொல்லுக்கும் புள்ளிகள் பெறுவீர்கள்</li>
+              </ul>
+            </div>
           </div>
 
           <p className="footer-text">
