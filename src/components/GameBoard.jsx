@@ -155,7 +155,7 @@ export default function GameBoard({ levelConfig, onBack }) {
       setSelectedCells([...newPath])
 
       // Speak the letter that was just tapped
-      if (isTTSSupported()) speakLetter(cell.akshara)
+      speakLetter(cell.akshara)
 
       // Auto-submit if we've formed a valid hidden word
       const candidate = newPath.map(c => c.akshara).join('')

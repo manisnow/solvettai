@@ -1,3 +1,14 @@
+import recordings from '../data/tamil-letter-sounds.json'
+
+const letterAudioUrls = new Map(
+  recordings.map(({ letter, file }) => [
+    letter,
+    `${import.meta.env.BASE_URL}audio/${file.replace(/\.ogg$/, '.mp3')}`,
+  ]),
+)
+
+let activeLetterAudio = null
+
 /**
  * TamilTTS – தமிழ் உரை-ஒலி மாற்றி (Text-to-Speech)
  *
@@ -76,7 +87,26 @@ export function speakWord(word, options = {}) {
  * @param {string} akshara
  */
 export function speakLetter(akshara) {
-  speakWord(akshara, { rate: 1.0, pitch: 1.3, volume: 0.9 })
+  const audioUrl = letterAudioUrls.get(akshara)
+  if (!audioUrl || typeof Audio === 'undefined') {
+    speakWord(akshara, { rate: 1.0, pitch: 1.3, volume: 0.9 })
+    return
+  }
+
+  if (activeLetterAudio) {
+    activeLetterAudio.pause()
+    activeLetterAudio.currentTime = 0
+  }
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel()
+
+  const audio = new Audio(audioUrl)
+  activeLetterAudio = audio
+  audio.play().catch(() => {
+    if (activeLetterAudio !== audio) return
+    activeLetterAudio = null
+    speakWord(akshara, { rate: 1.0, pitch: 1.3, volume: 0.9 })
+  })
 }
 
 /**
